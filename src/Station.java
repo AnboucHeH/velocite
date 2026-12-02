@@ -25,7 +25,13 @@ public class Station {
     public List<Borne> getBornes() { return bornes; }
 
     public int bornesLibres() {
-        throw new UnsupportedOperationException("TODO");
+        int n = 0;
+        for (Borne b : bornes) {
+            if (b.estLibre()) {
+                n++;
+            }
+        }
+        return n;
     }
 
     private Borne trouverBorne(int numero) {
@@ -50,7 +56,11 @@ public class Station {
     }
 
     public void restituer(Location location, int numeroBorne) {
-        throw new UnsupportedOperationException("TODO");
+        Borne borne = trouverBorne(numeroBorne);
+        location.getVelo().restituer(borne);
+        location.setFin(LocalDateTime.now());
+        location.setArrivee(this);
+        location.setCout(location.calculerCout());
     }
 
 }

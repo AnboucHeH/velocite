@@ -40,3 +40,9 @@ Remarque : le code métier est écrit dans src/. Si on relance le générateur, 
 
 Diagramme : activite_reequilibrage.puml.
 Il serait difficile d'en générer du code, car les actions sont des phrases (« retirer des vélos ») et pas des appels de méthodes précis. Les décisions dépendent d'informations extérieures au système (le trajet du camion, la durée de la tournée). Enfin, les partitions représentent des personnes (régulateur, chauffeur, atelier) et pas des objets du programme.
+
+## Bonus
+
+Station.restituer trouve la borne et appelle velo.restituer(borne) : le vélo repasse à DISPONIBLE et se gare sur la borne. Ensuite, elle remplit la fin, la station d'arrivée et le coût de la location.
+calculerCout compte les tranches de 30 minutes entamées avec (duree + 29) / 30, puis enlève une tranche pour les abonnés mensuels et annuels.
+TarificationTest passe : 12 tests réussis au total.

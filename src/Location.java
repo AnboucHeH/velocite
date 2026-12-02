@@ -34,11 +34,15 @@ public class Location {
     public void setArrivee(Station arrivee) { this.arrivee = arrivee; }
 
     public int dureeMinutes() {
-        throw new UnsupportedOperationException("TODO");
+        return (int) Duration.between(debut, fin).toMinutes();
     }
 
     public double calculerCout() {
-        throw new UnsupportedOperationException("TODO");
+        int tranches = (dureeMinutes() + 29) / 30;
+        if (usager.getAbonnement().getType() != TypeAbonnement.OCCASIONNEL && tranches > 0) {
+            tranches = tranches - 1;
+        }
+        return tranches * 1.0;
     }
 
 }
