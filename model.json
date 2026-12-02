@@ -36,7 +36,10 @@
                     {"name": "fin", "type": "DateTime"},
                     {"name": "cout", "type": "Real"}],
      "operations": [{"name": "dureeMinutes", "params": [], "returns": "Integer"},
-                    {"name": "calculerCout", "params": [], "returns": "Real"}]}
+                    {"name": "calculerCout", "params": [], "returns": "Real"}]},
+    {"name": "VeloElectrique", "superclass": "Velo",
+     "attributes": [ {"name": "niveauBatterie", "type": "Integer"} ],
+     "operations": []}
   ],
   "associations": [
     {"source": "Station", "target": "Borne", "role": "bornes", "multiplicity": "1..40", "composition": true},
