@@ -1,0 +1,40 @@
+@startuml sequence_louer
+title Station.louer(usager, numeroBorne)
+
+actor Client
+participant "station : Station" as S
+participant "borne : Borne" as B
+participant "velo : Velo" as V
+participant "usager : Usager" as U
+
+Client -> S : louer(usager, numeroBorne)
+activate S
+S -> S : trouverBorne(numeroBorne)
+S -> B : getVelo()
+B --> S : velo
+S -> V : deverrouiller(usager)
+activate V
+V -> U : peutLouer()
+U --> V : ok
+
+alt ok (abonnement valide et aucune location en cours)
+  V -> V : etat = LOUE
+  V --> S
+  deactivate V
+  S -> B : setVelo(null)
+  create participant "location : Location" as L
+  S -> L : new Location()
+  S -> L : setUsager(usager)
+  S -> L : setVelo(velo)
+  S -> L : setDepart(station)
+  S -> L : setDebut(maintenant)
+  S -> U : getLocations().add(location)
+  S --> Client : location
+else non ok
+  V --> S : IllegalStateException
+  S --> Client : IllegalStateException
+  note right of S : rien ne change :\nle velo reste DISPONIBLE\net sur la borne,\naucune location creee
+end
+deactivate S
+
+@enduml
