@@ -28,8 +28,25 @@ public class Station {
         throw new UnsupportedOperationException("TODO");
     }
 
+    private Borne trouverBorne(int numero) {
+        for (Borne b : getBornes()) {
+            if (b.getNumero() == numero) return b;
+        }
+        throw new IllegalArgumentException("Borne inconnue : " + numero);
+    }
+
     public Location louer(Usager usager, int numeroBorne) {
-        throw new UnsupportedOperationException("TODO");
+        Borne borne = trouverBorne(numeroBorne);
+        Velo velo = borne.getVelo();
+        velo.deverrouiller(usager);
+        borne.setVelo(null);
+        Location location = new Location();
+        location.setUsager(usager);
+        location.setVelo(velo);
+        location.setDepart(this);
+        location.setDebut(LocalDateTime.now());
+        usager.getLocations().add(location);
+        return location;
     }
 
     public void restituer(Location location, int numeroBorne) {

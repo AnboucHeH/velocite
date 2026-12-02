@@ -25,11 +25,16 @@ public class Usager {
     public List<Location> getLocations() { return locations; }
 
     public boolean peutLouer() {
-        throw new UnsupportedOperationException("TODO");
+        return abonnement != null && abonnement.estValide(LocalDate.now()) && !aLocationEnCours();
     }
 
     public boolean aLocationEnCours() {
-        throw new UnsupportedOperationException("TODO");
+        for (Location l : locations) {
+            if (l.getFin() == null) {
+                return true;
+            }
+        }
+        return false;
     }
 
 }

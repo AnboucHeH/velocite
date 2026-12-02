@@ -32,13 +32,12 @@ class LouerVeloTest {
         Usager u = Fixtures.usager(TypeAbonnement.MENSUEL, LocalDate.now().minusDays(1));
 
         // Scenario : la location doit etre refusee
-        // TODO : verifier que s.louer(u, 1) leve une IllegalStateException
-        //        (utilisez assertThrows, voir le cours)
+        assertThrows(IllegalStateException.class, () -> s.louer(u, 1));
 
         // Verifications : rien n'a change
-        // TODO : le velo est toujours DISPONIBLE
-        // TODO : le velo est toujours sur la borne 1
-        // TODO : l'usager n'a aucune location en cours
+        assertEquals(EtatVelo.DISPONIBLE, v.getEtat());
+        assertSame(v, s.getBornes().get(0).getVelo());
+        assertFalse(u.aLocationEnCours());
     }
 
     @Test

@@ -72,8 +72,8 @@ public class Velo {
     }
 
     // Gardes et effets : a redefinir dans le code manuel.
-    protected boolean peutEtreDeverrouille(Usager usager) { return true; }
-    protected boolean borneLibre(Borne borne) { return true; }
-    protected void garer(Borne borne) { }
+    protected boolean peutEtreDeverrouille(Usager usager) { return usager.peutLouer(); }
+    protected boolean borneLibre(Borne borne) { return borne.estLibre(); }
+    protected void garer(Borne borne) { borne.setVelo(this); }
 
 }

@@ -14,7 +14,7 @@ public class Borne {
     public void setVelo(Velo velo) { this.velo = velo; }
 
     public boolean estLibre() {
-        throw new UnsupportedOperationException("TODO");
+        return velo == null;
     }
 
 }

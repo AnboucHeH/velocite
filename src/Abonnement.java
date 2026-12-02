@@ -18,7 +18,7 @@ public class Abonnement {
     public void setFin(LocalDate fin) { this.fin = fin; }
 
     public boolean estValide(LocalDate date) {
-        throw new UnsupportedOperationException("TODO");
+        return !date.isBefore(debut) && !date.isAfter(fin);
     }
 
 }
