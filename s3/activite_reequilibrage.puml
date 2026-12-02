@@ -1,0 +1,28 @@
+@startuml activite_reequilibrage
+title Reequilibrage du reseau (R10)
+
+|Regulateur|
+start
+:Consulter le taux de remplissage des stations;
+:Preparer la tournee;
+
+|Camion|
+while (Station hors seuil et tournee < 2h ?) is (oui)
+  :Aller a la station suivante;
+  if (Remplissage > 80 % ?) then (oui)
+    :Retirer des velos;
+  elseif (Remplissage < 20 % ?) then (oui)
+    :Deposer des velos;
+  else (non)
+  endif
+  if (Velo en panne trouve ?) then (oui)
+    :Charger le velo en panne;
+  else (non)
+  endif
+endwhile (non)
+
+|Atelier|
+:Recevoir les velos en panne;
+stop
+
+@enduml
