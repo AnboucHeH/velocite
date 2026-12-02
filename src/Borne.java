@@ -3,18 +3,11 @@ package velocite;
 import java.time.*;
 import java.util.*;
 
-public class Borne {
+/* Classe manuelle. Creee une seule fois par le generateur, puis modifiee par vous. */
+public class Borne extends BorneBase {
 
-    private int numero;
-    public int getNumero() { return numero; }
-    public void setNumero(int numero) { this.numero = numero; }
-
-    private Velo velo;  // 0..1
-    public Velo getVelo() { return velo; }
-    public void setVelo(Velo velo) { this.velo = velo; }
-
+    @Override
     public boolean estLibre() {
-        return velo == null;
+        return getVelo() == null;
     }
-
 }

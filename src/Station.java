@@ -3,30 +3,13 @@ package velocite;
 import java.time.*;
 import java.util.*;
 
-public class Station {
+/* Classe manuelle. Creee une seule fois par le generateur, puis modifiee par vous. */
+public class Station extends StationBase {
 
-    private String nom;
-    public String getNom() { return nom; }
-    public void setNom(String nom) { this.nom = nom; }
-
-    private String adresse;
-    public String getAdresse() { return adresse; }
-    public void setAdresse(String adresse) { this.adresse = adresse; }
-
-    private double latitude;
-    public double getLatitude() { return latitude; }
-    public void setLatitude(double latitude) { this.latitude = latitude; }
-
-    private double longitude;
-    public double getLongitude() { return longitude; }
-    public void setLongitude(double longitude) { this.longitude = longitude; }
-
-    private final List<Borne> bornes = new ArrayList<>();  // 1..40
-    public List<Borne> getBornes() { return bornes; }
-
+    @Override
     public int bornesLibres() {
         int n = 0;
-        for (Borne b : bornes) {
+        for (Borne b : getBornes()) {
             if (b.estLibre()) {
                 n++;
             }
@@ -41,6 +24,7 @@ public class Station {
         throw new IllegalArgumentException("Borne inconnue : " + numero);
     }
 
+    @Override
     public Location louer(Usager usager, int numeroBorne) {
         Borne borne = trouverBorne(numeroBorne);
         Velo velo = borne.getVelo();
@@ -55,6 +39,7 @@ public class Station {
         return location;
     }
 
+    @Override
     public void restituer(Location location, int numeroBorne) {
         Borne borne = trouverBorne(numeroBorne);
         location.getVelo().restituer(borne);
@@ -62,5 +47,4 @@ public class Station {
         location.setArrivee(this);
         location.setCout(location.calculerCout());
     }
-
 }
